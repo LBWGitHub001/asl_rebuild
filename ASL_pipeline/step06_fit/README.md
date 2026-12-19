@@ -1,8 +1,8 @@
 # 06　三维簇 → 参数化曲线
 
-[总览](../README.md) · [拟合源码](fit_assoc_ellipses.py) · [完整推导与图解](../docs/ASL_to_fit.md) · [仿真](../step07_simulation/README.md)
+[总览](../../README.md) · [拟合源码](fit_assoc_ellipses.py) · [完整推导与图解](../../docs/ASL_to_fit.md) · [仿真](../step07_simulation/README.md)
 
-在 LIMAP 根目录运行 `python ASL_pipeline/run.py 6 --region 18`。程序拟合全部簇，窗口先显示 #18。三维点提供初值，`lookup.json` 找回的各帧有效像素用于多视角优化。
+在本仓库根目录运行 `python run.py 6 --region 18`。程序拟合全部簇，窗口先显示 #18。三维点提供初值，`lookup.json` 找回的各帧有效像素用于多视角优化。
 
 ## 椭圆弧拟合
 
@@ -16,13 +16,13 @@ $$
 
 4. **选优**。每条弧按参数角采样 512 点。将点云到弧、弧到点云的平均最近距离相加，取总分最低者。后一项惩罚没有观测支撑的回折和多余弧段。短弧贴合良好时，母椭圆的中心仍可能不准。
 
-![簇 18 的三维点、平面内点和拟合弧示意](../docs/figures/world18.png)
+![簇 18 的三维点、平面内点和拟合弧示意](../../docs/figures/world18.png)
 
-**检查**　`output/06_fit/arcs.json` 的 `selected` 给出获胜方法，`candidate_loss_mm` 记录候选评分。按 **P** 看平面、**I** 对比优化前后、**空格** 切换点云和曲线。只检查平面可运行 `python ASL_pipeline/run.py 6 --plane-only --region 18`，输出 `planes.json`。
+**检查**　`output/06_fit/arcs.json` 的 `selected` 给出获胜方法，`candidate_loss_mm` 记录候选评分。按 **P** 看平面、**I** 对比优化前后、**空格** 切换点云和曲线。只检查平面可运行 `python run.py 6 --plane-only --region 18`，输出 `planes.json`。
 
 ## 有限三维直线段
 
-源码：[fit_assoc_lines.py](fit_assoc_lines.py)，运行 `python ASL_pipeline/run.py 6-lines`。默认用 8 个进程并行拟合各簇，`--jobs 1` 改为串行。窗口同时画出按簇着色的点云和有限线段；`--no-window` 写出 `06_fit/lines_cloud.ply` 与 `06_fit/lines.ply`。
+源码：[fit_assoc_lines.py](fit_assoc_lines.py)，运行 `python run.py 6-lines`。默认用 8 个进程并行拟合各簇，`--jobs 1` 改为串行。窗口同时画出按簇着色的点云和有限线段；`--no-window` 写出 `06_fit/lines_cloud.ply` 与 `06_fit/lines.ply`。
 
 **筛选深度点。** 对每个直线簇运行 RANSAC（最多 200 次），以 15 mm 为内点距离阈值。将投票有效的像素用第 3 步实测深度反投影，只保留距最近内点小于 4 cm 的点。先在每帧内按 4 mm 网格去重，再跨帧按相同网格生成统一评分样本 $P$。至少需要两个不同帧和三个样本。
 
@@ -33,7 +33,7 @@ $$
 (n_i,b_i)=P_i^T\ell_i\quad\text{归一化至 }\|n_i\|=1.
 $$
 
-![多视角反投影平面交线求支撑直线示意](../docs/figures/line_planes_intersect.png)
+![多视角反投影平面交线求支撑直线示意](../../docs/figures/line_planes_intersect.png)
 
 令 $X(t)=C+td$，$C$ 为直线上离世界原点最近的点。以每帧权重 $w_i$ 求解
 
@@ -59,8 +59,8 @@ $$
 
 `lines.json` 的 `lines` 数组按成功拟合的簇组织。`region3d` 对应直线簇，`center` 是最近原点的支撑线点，`direction` 是单位方向，`n_views` 是筛选后的独立帧数，`sample_count` 是跨帧去重后的点数。`selected`、`candidate_loss_mm` 和 `refinement` 分别记录获胜候选、各候选评分和获胜候选是否采用优化结果。`segments` 可包含多段，每段给出 `t_start`、`t_end`、世界坐标 `start`、`end` 和长度 `length_m`。少于 3 个三维点或截断后无有效段的簇不写入结果。
 
-- `python ASL_pipeline/run.py 6-lines --jobs 8` 查看直线点云和线段。默认 8 个进程，`--jobs 1` 串行。缓存命中时复用已有 PLY，缺失时从拟合结果补导出。要同时看相机锥体，用 `6-lines --cameras`。
-- `python ASL_pipeline/run.py 6` 打开弧拟合窗口。有 `lines.json` 时，曲线图层会叠加全部已拟合直线，切换弧簇不会筛选直线。纯点云和平面模式隐藏直线。
+- `python run.py 6-lines --jobs 8` 查看直线点云和线段。默认 8 个进程，`--jobs 1` 串行。缓存命中时复用已有 PLY，缺失时从拟合结果补导出。要同时看相机锥体，用 `6-lines --cameras`。
+- `python run.py 6` 打开弧拟合窗口。有 `lines.json` 时，曲线图层会叠加全部已拟合直线，切换弧簇不会筛选直线。纯点云和平面模式隐藏直线。
 
 ## 拟合后的短段筛选
 
@@ -69,16 +69,16 @@ $$
 在仓库根目录运行以下命令，依次查看默认结果、10 cm 阈值结果和原始结果。
 
 ```bash
-python ASL_pipeline/run.py filter
-python ASL_pipeline/run.py filter --min-length 0.10
-python ASL_pipeline/run.py filter --filter none
+python run.py filter
+python run.py filter --min-length 0.10
+python run.py filter --filter none
 ```
 
 `6` 和 `6-lines` 同样支持这些选项。原始 JSON 和 PLY 留在 `06_fit/`，筛选后的 JSON 写在 `06_fit/filtered/length/`。更改阈值只更新筛选结果，无需重新拟合。
 
 ## 末端拟合优度与分割
 
-![墙角两簇的俯视图，左为原拟合弧，右为重新拟合的两条直线](../docs/figures/corners.png)
+![墙角两簇的俯视图，左为原拟合弧，右为重新拟合的两条直线](../../docs/figures/corners.png)
 
 蓝点是第 5 步的三维簇，橙线是模型。左图的椭圆穿过大片没有点支撑的区域，右图的两条线分别沿墙边延伸。#113 的 F1 从 0.255 提升到 1.000，#116 从 0.187 提升到 0.999。数值按 3 cm 容差计算，满分仍允许存在几何偏差。
 
@@ -107,4 +107,4 @@ F1 低于 0.70 时，在原簇上依次用 RANSAC 提取两条直线。内点距
 
 最终显示 **73 条弧、708 条直线段**。一个簇可以包含多条线段，统计时要展开两个文件内的 `segments`。例如 #54 的候选 F1 从 0.601 提升至 0.951，但原先覆盖的点保留不足 95%，因此回退。当前只尝试拆成两条直线，尚未比较两条弧或直线加弧的组合。
 
-[← 上一步](../step05_association/README.md) · [返回总览](../README.md)
+[← 上一步](../step05_association/README.md) · [返回总览](../../README.md)

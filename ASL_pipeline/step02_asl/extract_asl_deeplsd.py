@@ -418,16 +418,6 @@ def main():
     args = parser.parse_args()
     if args.semantic_dir is None:
         args.semantic_dir = DEFAULT_SEMANTIC_DIR
-        # 旧掩码仅属于默认场景。其他场景即使帧名相同也不能借用它。
-        root = paths.ROOT.parent
-        original = root / "data/ai_001_001/images/scene_cam_00_final_preview"
-        legacy = root / "ASL_extraction/sam2.1_hiera_large"
-        if (
-            not (args.semantic_dir / "npy").is_dir()
-            and args.image_dir.resolve() == original.resolve()
-            and (legacy / "npy").is_dir()
-        ):
-            args.semantic_dir = legacy
     if args.native_only and (
         args.lines_only or args.vis_only or args.mpg_source
     ):

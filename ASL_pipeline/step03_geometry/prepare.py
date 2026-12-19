@@ -9,7 +9,7 @@ import numpy as np
 from ASL_pipeline import paths
 from ASL_pipeline.cache import cache_hit, stamp, write_cache
 from ASL_pipeline.progress import track
-from runners.hypersim.Hypersim import Hypersim, raydepth2depth
+from ASL_pipeline.step03_geometry import hypersim
 
 
 def main():
@@ -17,10 +17,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
-    scene = Hypersim(str(paths.SCENE.parent))
-    scene.set_scene_id(paths.SCENE.name)
-    translations, rotations = scene.load_cameras(cam_id=0)
-    k = Hypersim.default_K
+    translations, rotations = hypersim.load_cameras(paths.SCENE)
+    k = hypersim.K
+    factors = hypersim.depth_factors()
     records = []
     hits = 0
     images = sorted(paths.IMAGES.glob("frame.*.color.jpg"))
@@ -48,10 +47,10 @@ def main():
             continue
         with h5py.File(depth, "r") as file:
             ray = np.asarray(file["dataset"], dtype=np.float64)
-        if ray.shape != (Hypersim.default_h, Hypersim.default_w):
+        if ray.shape != factors.shape:
             raise ValueError(f"{depth} 深度分辨率与相机不符")
         # Hypersim 给出的射线长度不能直接代入针孔模型。
-        z = raydepth2depth(ray, k, ray.shape).astype(np.float32)
+        z = (ray / factors).astype(np.float32)
         target.mkdir(parents=True, exist_ok=True)
         frame = dict(
             stem=stem,

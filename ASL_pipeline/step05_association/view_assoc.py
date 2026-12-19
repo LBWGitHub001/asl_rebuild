@@ -78,9 +78,7 @@ def load_assoc_cloud(export_dir: Path) -> tuple[o3d.geometry.PointCloud, dict]:
     """
     npz_path = export_dir / "clusters.npz"
     if not npz_path.is_file():
-        raise FileNotFoundError(
-            f"没有 {npz_path}，先跑 python ASL_pipeline/run.py 5"
-        )
+        raise FileNotFoundError(f"没有 {npz_path}，先跑 python run.py 5")
     payload = np.load(npz_path)
     xyz = np.asarray(payload["xyz"], dtype=np.float64)
     region = np.asarray(payload["region3d"], dtype=np.int32)

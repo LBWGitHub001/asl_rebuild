@@ -21,9 +21,7 @@ from ASL_pipeline.cache import cache_hit, stamp, write_cache
 from ASL_pipeline.progress import track
 
 DEFAULT_IMAGE_DIR = paths.IMAGES
-DEFAULT_WEIGHT = (
-    Path.home() / ".cache" / "limap" / "line2d" / "DeepLSD" / "deeplsd_md.tar"
-)
+DEFAULT_WEIGHT = paths.ROOT / "weights" / "deeplsd_md.tar"
 DEFAULT_OUTPUT_DIR = paths.FIELDS
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 MANIFEST_FIELDS = (

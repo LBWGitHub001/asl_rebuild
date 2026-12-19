@@ -3,8 +3,8 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-SCENE = Path(os.getenv("ASL_SCENE", ROOT.parent / "data/ai_001_001")).resolve()
+ROOT = Path(__file__).resolve().parents[1]
+SCENE = Path(os.getenv("ASL_SCENE", ROOT / "data/ai_001_001")).resolve()
 IMAGES = SCENE / "images/scene_cam_00_final_preview"
 DEPTH = SCENE / "images/scene_cam_00_geometry_hdf5"
 OUTPUT = Path(os.getenv("ASL_OUTPUT", ROOT / "output")).resolve()

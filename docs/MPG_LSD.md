@@ -14,7 +14,7 @@ Wang 等人在 *Pattern Recognition* 149（2024）发表的 [MPG-LSD 原论文](
 
 ## 3　本项目需要再跑 MPG-LSD 吗？
 
-**默认复用 DeepLSD，需要补线时再启用 MPG-LSD。** 第 1 步配置了 `detect_lines=False`，只输出距离与方向。第 2 步的 `isArcSegment` 又要求区域两侧存在方向变化，因此普通直线需要独立的解码分支。新增的 [直线模块](../step02_asl/straight_lines.py) 按 [DeepLSD 官方解码器](https://github.com/cvg/DeepLSD/blob/main/deeplsd/models/deeplsd_inference.py) 用已有场产生代理梯度，执行 PyTLSD、NFA 与距离方向过滤，全程不重复运行网络。
+**默认复用 DeepLSD，需要补线时再启用 MPG-LSD。** 第 1 步配置了 `detect_lines=False`，只输出距离与方向。第 2 步的 `isArcSegment` 又要求区域两侧存在方向变化，因此普通直线需要独立的解码分支。新增的 [直线模块](../ASL_pipeline/step02_asl/straight_lines.py) 按 [DeepLSD 官方解码器](https://github.com/cvg/DeepLSD/blob/main/deeplsd/models/deeplsd_inference.py) 用已有场产生代理梯度，执行 PyTLSD、NFA 与距离方向过滤，全程不重复运行网络。
 
 在本项目 Hypersim ai_001_001 的 98 帧原图（1024 × 768）上，先对两种检测器分别统计，尚未排除 ASL 或相互去重。
 
@@ -38,6 +38,6 @@ Wang 等人在 *Pattern Recognition* 149（2024）发表的 [MPG-LSD 原论文](
 在仓库根目录执行下列一条命令。两者都会刷新同一批普通直线文件，保留已有弧组。
 
 ```bash
-python ASL_pipeline/run.py 2 --lines-only
-python ASL_pipeline/run.py 2 --lines-only --mpg-source ASL_pipeline/output/research/MPG-LSD/mpglsd.c
+python run.py 2 --lines-only
+python run.py 2 --lines-only --mpg-source output/research/MPG-LSD/mpglsd.c
 ```

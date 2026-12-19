@@ -1,10 +1,10 @@
 # 02　线场 → 弧组与普通直线
 
-[总览](../README.md) · [提取入口](extract_asl_deeplsd.py) · [区域生长](generateEllipseCandidates.py) · [下一步](../step03_geometry/README.md)
+[总览](../../README.md) · [提取入口](extract_asl_deeplsd.py) · [区域生长](generateEllipseCandidates.py) · [下一步](../step03_geometry/README.md)
 
-在 LIMAP 根目录运行 `python ASL_pipeline/run.py 2 --native-only`，同时提取 ASL 和同源普通线。输出位于 `output/02_asl/<帧>/`。
+在本仓库根目录运行 `python run.py 2 --native-only`，同时提取 ASL 和同源普通线。输出位于 `output/02_asl/<帧>/`。
 
-![第 68 帧的弧组与同源普通直线](../docs/figures/groups68.jpg)
+![第 68 帧的弧组与同源普通直线](../../docs/figures/groups68.jpg)
 
 **读图**　橙色为弧组，青色为普通线。洗手盆外沿由多段 ASL 组成，柜门和地砖边缘主要进入直线分支。此时所有编号都只在当前帧内有效。
 
@@ -19,7 +19,7 @@
 
 两张图中 0 均为背景。编号只在当前帧和当前类型内有效。直线分支用普通线的区域图投票，CSV 端点供拟合和检查使用。
 
-**检查**　`vis_non_asl.jpg` 单独显示普通线，`vis_asl_native.jpg` 用青色画普通线、橙色画弧组。这里的 `--min-line-length` 只控制显示。默认完整运行还会生成独立检测的 `straight_segments.csv`，它没有上述区域编号对应关系。两套检测的比较方法见 [MPG-LSD 对照](../docs/MPG_LSD.md)。
+**检查**　`vis_non_asl.jpg` 单独显示普通线，`vis_asl_native.jpg` 用青色画普通线、橙色画弧组。这里的 `--min-line-length` 只控制显示。默认完整运行还会生成独立检测的 `straight_segments.csv`，它没有上述区域编号对应关系。两套检测的比较方法见 [MPG-LSD 对照](../../docs/MPG_LSD.md)。
 
 ## ASL 分组语义检验
 
@@ -31,10 +31,10 @@
 | `--semantic-mode strict` | 至少一侧有标签且两侧集合分别完全相同时才连接。缺少整帧掩码时报错 |
 | `--semantic-mode off` | 使用原有几何分组，便于对照 |
 
-默认读取 `output/semantic/npy/<帧>.npy`，形状为 `(实例数, 高, 宽)`。若该目录不存在且使用仓库自带的默认图像目录，则尝试 `ASL_extraction/sam2.1_hiera_large/npy/`。也可用 `--semantic-dir` 指定包含 `npy/` 的目录。默认模式缺少某帧掩码时保留该帧几何分组，尺寸不符时报错。
+默认读取 `output/semantic/npy/<帧>.npy`，形状为 `(实例数, 高, 宽)`。也可用 `--semantic-dir` 指定包含 `npy/` 的目录。默认模式缺少某帧掩码时保留该帧几何分组，尺寸不符时报错。
 
 每帧的 `semantic_groups.json` 记录检验状态、发生拆分的原始组、各段两侧实例编号及拆分结果。拆分后重新计算覆盖角，默认滤去小于 1° 的组。落单线段仍保存在 `asl_segments.csv`，不会自动改为普通线。若两面墙共用一个掩码，此检查可能无法识别转角。
 
-从仓库根目录执行 `python ASL_pipeline/run.py 2-6 --no-window` 可更新默认流程。对比其他模式时先运行 `python ASL_pipeline/run.py 2 --semantic-mode strict` 或 `off`，再运行 `python ASL_pipeline/run.py 4-6 --no-window`（需已有第 3 步几何）。模式和掩码变化会使相应帧的缓存失效。
+从仓库根目录执行 `python run.py 2-6 --no-window` 可更新默认流程。对比其他模式时先运行 `python run.py 2 --semantic-mode strict` 或 `off`，再运行 `python run.py 4-6 --no-window`（需已有第 3 步几何）。模式和掩码变化会使相应帧的缓存失效。
 
-[← 上一步](../step01_fields/README.md) · [返回总览](../README.md)
+[← 上一步](../step01_fields/README.md) · [返回总览](../../README.md)

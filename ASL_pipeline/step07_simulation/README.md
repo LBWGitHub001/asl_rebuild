@@ -1,10 +1,10 @@
 # 07　短弧仿真与真实簇对照
 
-[总览](../README.md) · [仿真源码](simulate_short_arcs.py) · [拟合方法](../step06_fit/README.md)
+[总览](../../README.md) · [仿真源码](simulate_short_arcs.py) · [拟合方法](../step06_fit/README.md)
 
-从 LIMAP 根目录运行 `python ASL_pipeline/run.py 7 --synthetic-only --jobs 6`。合成测试直接生成三维点和多视角观测，单独评估拟合器，无法据此推断前端检测和关联的准确率。
+从本仓库根目录运行 `python run.py 7 --synthetic-only --jobs 6`。合成测试直接生成三维点和多视角观测，单独评估拟合器，无法据此推断前端检测和关联的准确率。
 
-![不同参数角跨度下可见弧与母椭圆的误差中位数](../docs/figures/simulation.png)
+![不同参数角跨度下可见弧与母椭圆的误差中位数](../../docs/figures/simulation.png)
 
 **读图**　本次仿真共 360 组，每个跨度汇总 60 组。60° 时，多初值竞争将可见弧误差中位数降到约 3 mm，但中心误差仍超过 100 mm。只观测短弧时，拟合出的圆心或椭圆中心需要单独验证。
 
@@ -39,4 +39,4 @@ $$
 
 当前脚本仅验证弧拟合。后续直线实验可分别控制相机基线、线段朝向、端点遮挡、支撑中断和近邻平行线间距。用无向夹角衡量方向，端点误差取正序与逆序配对的较小值。在真值轴上计算区间交并比，单独统计跨空缺误连的次数，区分支撑线偏移和截断失败。
 
-[← 上一步](../step06_fit/README.md) · [返回总览](../README.md)
+[← 上一步](../step06_fit/README.md) · [返回总览](../../README.md)

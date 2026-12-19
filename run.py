@@ -103,7 +103,7 @@ def main():
     env = os.environ.copy()
     # 多视角问题由大量小矩阵构成，限制 BLAS 线程以免和仿真进程争抢资源。
     env["OPENBLAS_NUM_THREADS"] = "1"
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parent
     env["PYTHONPATH"] = os.pathsep.join(
         filter(None, [str(root), env.get("PYTHONPATH")])
     )
