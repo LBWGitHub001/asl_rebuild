@@ -1,0 +1,13 @@
+numpy
+scipy
+opencv-python>=4.10
+h5py
+torch
+torchvision
+omegaconf
+deeplsd@git+https://github.com/cvg/DeepLSD.git@88c589d
+open3d
+matplotlib>=3.7
+threadpoolctl
+pytest
+pytlsd@git+https://github.com/iago-suarez/pytlsd.git@4180ab8
